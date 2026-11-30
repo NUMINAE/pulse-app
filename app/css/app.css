@@ -489,3 +489,46 @@ html.still .rc-spark polyline { stroke-dashoffset: 0; animation: none; }
 .banner.show { transform: none; opacity: 1; }
 .banner .when { font-size: 12.5px; font-weight: 700; align-self: start; }
 .banner .rt small { white-space: normal; }
+
+/* ---------- wide screens: sidebar, the current screen, and a rail for today ---------- */
+#side, #rail { display: none; }
+html.desk body { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; padding: 18px; height: 100dvh; background: #0b0720; position: relative; }
+html.desk body::before { content: ''; position: fixed; width: 60vw; height: 60vw; left: -18vw; top: -30vw; border-radius: 50%; background: var(--a1); opacity: .5; filter: blur(120px); pointer-events: none; }
+html.desk body::after { content: ''; position: fixed; width: 46vw; height: 46vw; right: -16vw; bottom: -24vw; border-radius: 50%; background: var(--a2); opacity: .32; filter: blur(130px); pointer-events: none; }
+html.desk[data-theme="light"] body { background: #e9e3ff; }
+html.desk { --sat: 14px; --sab: 0px; }
+html.desk #device { width: auto; height: 100%; border-radius: 34px; z-index: 1; box-shadow: 0 0 0 1.5px var(--rim-b), 0 40px 80px -30px rgba(0,0,0,.6); }
+html.desk .tabs, html.desk .homeind, html.desk .status, html.desk #edge { display: none !important; }
+html.desk #side { display: flex; flex-direction: column; gap: 6px; padding: 16px 12px; border-radius: 34px; z-index: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); }
+#side .sbrand { display: flex; align-items: center; gap: 12px; padding: 4px 6px 14px; font: 700 22px Sora; letter-spacing: -0.03em; } #side .sbrand .tile { --c: var(--coral); background: linear-gradient(135deg, var(--violet), var(--coral)); width: 44px; height: 44px; }
+#side nav { display: grid; gap: 3px; }
+#side nav button, #side .sfoot { display: flex; align-items: center; gap: 13px; height: 46px; padding: 0 13px; border-radius: 16px; font-size: 15px; font-weight: 700; color: var(--soft); transition: background .25s, color .25s; position: relative; width: 100%; }
+#side nav button:hover, #side .sfoot:hover { background: var(--track); color: var(--ink); }
+#side button.on { background: var(--ink); color: var(--bg); }
+#side .ico { width: 22px; height: 22px; flex: none; } #side .ava { width: 30px; height: 30px; font-size: 13px; flex: none; margin-left: -4px; }
+#side .sadd { margin: auto 0 10px; height: 50px; padding: 0; } #side .sadd .ico { stroke-width: 2.8; }
+#side .badge { position: static; margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; display: grid; place-items: center; font: 700 11.5px Manrope; color: #fff; background: linear-gradient(135deg, var(--coral-a), var(--coral-b)); }
+#side span:not(.tile):not(.ava), #side .sbrand b { display: none; }
+#side .sbrand { justify-content: center; padding: 4px 0 14px; } #side nav button, #side .sfoot { justify-content: center; padding: 0; } #side .badge { position: absolute; top: 4px; right: 6px; margin: 0; }
+@media (min-width: 1040px) {
+  html.desk body { grid-template-columns: 236px minmax(0, 1fr); }
+  #side span:not(.tile):not(.ava), #side .sbrand b { display: inline; }
+  #side .sbrand { justify-content: flex-start; padding: 4px 6px 14px; } #side nav button, #side .sfoot { justify-content: flex-start; padding: 0 13px; } #side .badge { position: static; margin-left: auto; }
+}
+html.desk.rail body { grid-template-columns: 236px minmax(0, 1fr) 372px; }
+html.desk.rail #rail { display: block; z-index: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 2px; }
+#rail .rcardd { padding: 20px 22px; margin-bottom: 6px; } #rail .rbig { display: block; font: 700 40px Sora; letter-spacing: -0.04em; margin: 2px 0 12px; } #rail .rbig small { font-size: .5em; opacity: .8; } #rail .rcardd .bar { margin-bottom: 10px; }
+#rail .rsec { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 6px 10px; } #rail h2 { font: 700 18px Sora; letter-spacing: -0.02em; }
+#rail .recapcard { margin-top: 14px; }
+/* screens in the middle pane: one readable column, the dashboard in two */
+html.desk .scroll { padding: 30px 30px 40px; } html.desk .scroll.hasnav { padding-top: 84px; }
+html.desk .scroll > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+html.desk .nav { padding: 18px 22px 8px; }
+html.desk .s-home .scroll { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-content: start; max-width: 900px; margin: 0 auto; }
+html.desk .s-home .scroll > * { grid-column: 1 / -1; max-width: none; margin-left: 0; margin-right: 0; }
+html.desk .s-home .ringcard { grid-column: 1; } html.desk .s-home .duo { grid-column: 2; grid-template-columns: 1fr; align-content: stretch; }
+html.desk.rail .s-home .todayh, html.desk.rail .s-home .scroll > [data-tx], html.desk.rail .s-home .scroll > .recapcard { display: none; }
+html.desk .sheet { left: 50%; right: auto; width: min(520px, 100%); translate: -50% 0; border-radius: 38px; bottom: 18px; }
+html.desk .toast { top: 18px; } html.desk .banner { left: auto; right: 16px; width: min(420px, calc(100% - 32px)); top: 16px; }
+html.desk .rc-card, html.desk .rc-seg { left: 50%; right: auto; width: min(460px, 100%); translate: -50% 0; } html.desk .rc-seg { width: min(424px, calc(100% - 36px)); top: 22px; }
+html.desk .rc-x { top: 34px; right: calc(50% - 226px); } html.desk .rc-zone.prev { width: 50%; } html.desk .rc-zone.next { width: 50%; }

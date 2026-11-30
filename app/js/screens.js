@@ -117,7 +117,7 @@ SCREENS.home = {
         <button class="mini glass tap" data-go="budgets"><small class="soft">Left to spend</small><b class="num big">${moneyParts(Math.abs(left))}</b>${tubeBar(total / budgetTotal(), left < 0)}<small class="soft">${left >= 0 ? `${money(Math.floor(perDay), 0)} a day for ${DIM - TODAY} days` : 'Over budget'}</small></button>
         <button class="mini glass tap" data-go="subs"><small class="soft">Next bill</small><b class="big2">${nextBill.name}</b><span class="when">${icon('cal')}in ${DIM - TODAY + nextBill.day} days</span><small class="soft num">${money(nextBill.amt)}</small></button>
       </div>
-      <div class="sec rise" style="--d:4"><h2>Today</h2><button class="link" data-go="transactions">See all</button></div>
+      <div class="sec rise todayh" style="--d:4"><h2>Today</h2><button class="link" data-go="transactions">See all</button></div>
       ${today.slice(0, 5).map((t, i) => txRow(t, 5 + i, 'cat')).join('')}
       <div class="sec rise" style="--d:9"><h2>Worth a look</h2></div>
       <button class="wide glass tap rise recapcard" style="--d:10" data-go="recap"><span class="tile">${icon('pulse')}</span><span class="rt"><b>Your ${D.today.month} so far</b><small class="soft">Six cards on where the month went</small></span>${icon('play', 'soft')}</button>

@@ -153,8 +153,8 @@ function setTheme(mode, origin) {
 }
 
 /* ---------- one click handler for everything declarative ---------- */
-device.addEventListener('click', e => {
-  const t = e.target.closest('[data-back],[data-tx],[data-sheet],[data-toast],[data-go]'); if (!t || t.disabled) return;
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-back],[data-tx],[data-sheet],[data-toast],[data-go]'); if (!t || t.disabled || t.dataset.side) return;
   if (t.dataset.back !== undefined) return back();
   if (t.dataset.tx) return go('tx', { id: t.dataset.tx });
   if (t.dataset.sheet) return openSheet(t.dataset.sheet, { ...t.dataset });
