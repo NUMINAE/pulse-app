@@ -111,6 +111,7 @@ SCREENS.home = {
       <div class="top rise"><button class="ava" data-go="profile" aria-label="Profile">M</button><div class="who"><small class="soft">Good evening</small><b>${D.user.name}</b></div><button class="round glass" data-go="notifs" aria-label="Notifications${unread() ? ', ' + unread() + ' new' : ''}">${icon('bell')}${unread() ? `<i class="badge num">${unread()}</i>` : ''}</button></div>
       <div class="hero rise" style="--d:1"><div class="lbl soft">Spent in November</div><div class="amt num" data-count="${total}" data-pre="$" data-split>${moneyParts(total)}</div>
         <span class="chip ${less >= 0 ? 'good' : 'bad'}">${icon(less >= 0 ? 'down' : 'up')}${Math.abs(Math.round(less * 100))}% ${less >= 0 ? 'less' : 'more'} than October</span></div>
+      <button class="askbar glass tap rise" style="--d:2" data-go="ask">${icon('spark')}<span>Ask Pulse: how much on coffee?</span>${icon('chev', 'soft')}</button>
       <button class="ringcard glass tap rise" style="--d:2" data-go="categories" aria-label="Categories"><div class="ring">${donut(cats)}<div class="mid"><b class="num" data-count="${Math.round(top.value / total * 100)}" data-dec="0" data-suf="%" data-delay="450">${Math.round(top.value / total * 100)}%</b><span class="soft">on ${top.short.toLowerCase()}</span></div></div>
         <ul class="legend">${cats.map(c => `<li style="${cv(c.key)}"><i></i><span>${c.short}</span><b class="num">${Math.round(c.value / total * 100)}%</b></li>`).join('')}</ul></button>
       <div class="duo rise" style="--d:3">

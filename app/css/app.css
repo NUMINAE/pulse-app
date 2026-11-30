@@ -532,3 +532,26 @@ html.desk .sheet { left: 50%; right: auto; width: min(520px, 100%); translate: -
 html.desk .toast { top: 18px; } html.desk .banner { left: auto; right: 16px; width: min(420px, calc(100% - 32px)); top: 16px; }
 html.desk .rc-card, html.desk .rc-seg { left: 50%; right: auto; width: min(460px, 100%); translate: -50% 0; } html.desk .rc-seg { width: min(424px, calc(100% - 36px)); top: 22px; }
 html.desk .rc-x { top: 34px; right: calc(50% - 226px); } html.desk .rc-zone.prev { width: 50%; } html.desk .rc-zone.next { width: 50%; }
+
+/* ---------- Ask Pulse ---------- */
+.askbar { display: flex; align-items: center; gap: 11px; width: 100%; height: 50px; padding: 0 16px; border-radius: 25px; margin: 16px 0 2px; font-size: 14.5px; font-weight: 700; color: var(--soft); }
+.askbar .ico:first-child { color: var(--lav); width: 20px; height: 20px; } .askbar span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; } .askbar .ico:last-child { width: 18px; height: 18px; }
+html[data-theme="light"] .askbar .ico:first-child { color: var(--violet); }
+.asks { padding-bottom: calc(var(--sab) + 104px) !important; display: flex; flex-direction: column; }
+.aintro { display: grid; justify-items: center; text-align: center; gap: 6px; margin: 34px 0 22px; } .aintro .tile { --c: var(--violet); width: 58px; height: 58px; border-radius: 20px; margin-bottom: 10px; } .aintro .ico { width: 28px; height: 28px; } .aintro h2 { font: 700 24px Sora; letter-spacing: -0.03em; }
+.ahints { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 6px 0 16px; }
+.aq { display: flex; justify-content: flex-end; margin: 14px 0 10px; } .aq span { max-width: 82%; padding: 11px 17px; border-radius: 22px 22px 6px 22px; font-size: 15px; color: #fff; background: linear-gradient(135deg, var(--coral-a), var(--coral-b)); box-shadow: 0 10px 22px -10px rgba(255,77,109,.8); }
+.aans { padding: 18px 20px 14px; border-radius: 26px 26px 26px 8px; margin-bottom: 6px; }
+.aans .abig { display: block; font: 700 44px/1.05 Sora; letter-spacing: -0.045em; } .aans .atitle { display: block; font-size: 15px; font-weight: 700; margin: 2px 0 8px; } .aans p { font-size: 14.5px; line-height: 1.5; }
+.achart { height: 64px; display: flex; align-items: flex-end; gap: 4px; margin: 14px 0 4px; } .achart i { flex: 1; border-radius: 4px 4px 2px 2px; background: linear-gradient(var(--lav), var(--violet)); opacity: .85; } .achart i.hot { background: linear-gradient(var(--coral-a), var(--coral-b)); opacity: 1; }
+.arow { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 0; border-top: 1px solid var(--track); font-size: 14.5px; font-weight: 700; } .arow:first-of-type { margin-top: 12px; }
+.arow i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; } .arow span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .arow small { font-weight: 600; }
+.aans .link { display: inline-block; margin-top: 6px; }
+.screen.answered .aq.last { animation: rise .45s var(--out) backwards; } .screen.answered .aq.last + .aans { animation: rise .6s .3s var(--out) backwards; }
+.askin { position: absolute; left: 16px; right: 16px; bottom: max(16px, calc(var(--sab) + 6px)); z-index: 6; display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 7px 0 20px; border-radius: 30px; background: var(--tabbg); box-shadow: var(--tabshadow); -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%); }
+html.framed .askin { bottom: 26px; }
+.askin input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; font: 600 16px Manrope; color: var(--ink); user-select: text; -webkit-user-select: text; } .askin input::placeholder { color: var(--faint); }
+.askin:focus-within { box-shadow: var(--tabshadow), 0 0 0 2.5px var(--lav); }
+.asend { color: #fff; background: linear-gradient(135deg, var(--coral-a), var(--coral-b)); box-shadow: 0 8px 18px -6px rgba(255,77,109,.8); } .asend .ico { stroke-width: 2.8; }
+html.desk .askin { left: 50%; right: auto; width: min(700px, calc(100% - 60px)); translate: -50% 0; bottom: 22px; }
+html.desk .asks > * { width: 100%; }

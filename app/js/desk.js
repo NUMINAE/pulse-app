@@ -2,7 +2,7 @@
 (function () {
   if (EMBED) return;
   const html = document.documentElement, PHONE = Q.has('phone');
-  const NAV = [['home', 'home', 'Home'], ['categories', 'pie', 'Categories'], ['transactions', 'swap', 'Transactions'], ['budgets', 'wallet', 'Budgets'], ['insights', 'chart', 'Insights'], ['subs', 'repeat', 'Subscriptions'], ['goals', 'target', 'Goals'], ['cards', 'card', 'Cards']];
+  const NAV = [['home', 'home', 'Home'], ['categories', 'pie', 'Categories'], ['transactions', 'swap', 'Transactions'], ['budgets', 'wallet', 'Budgets'], ['insights', 'chart', 'Insights'], ['ask', 'spark', 'Ask Pulse'], ['subs', 'repeat', 'Subscriptions'], ['goals', 'target', 'Goals'], ['cards', 'card', 'Cards']];
   const side = document.createElement('aside'); side.id = 'side'; side.className = 'glass'; side.setAttribute('aria-label', 'Pulse');
   const rail = document.createElement('aside'); rail.id = 'rail'; rail.setAttribute('aria-label', 'Today');
   document.body.prepend(side); document.body.append(rail);

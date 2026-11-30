@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pulse: a budgeting app, designed and built by Numinae Studio</title>
-<meta name="description" content="Pulse reads your card and sorts every spend. A working prototype with 14 screens in dark and light, designed and built by Numinae Studio.">
+<meta name="description" content="Pulse reads your card and sorts every spend. A working prototype with 15 screens in dark and light, designed and built by Numinae Studio.">
 <meta name="theme-color" content="#0d0824">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pulse: know where it goes">
-<meta property="og:description" content="A budgeting app designed and built by Numinae Studio. 14 screens, dark and light, a prototype you can tap through.">
+<meta property="og:description" content="A budgeting app designed and built by Numinae Studio. 15 screens, dark and light, a prototype you can tap through.">
 <meta property="og:image" content="https://numinae.github.io/pulse-app/media/pulse-share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -247,7 +247,7 @@ footer nav { display: flex; gap: 18px; } footer nav a { font-size: 14px; font-we
     <h1 class="in-2"><span>Know where</span><span>it goes.</span></h1>
     <p class="lead in-3">Pulse reads your card and sorts every spend for you. I started from the 10-second ad I made for the brand and designed the whole app around it, then built it as a prototype that works like the real thing. Tap through it right here.</p>
     <div class="ctas in-4"><a class="btn primary" href="app/" target="_blank" rel="noopener">Open full screen<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a><a class="btn ghost glass" href="#ad">Watch the ad<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></a></div>
-    <div class="facts in-4"><div class="glass"><b>14</b><span>screens, each in dark and light</span></div><div class="glass"><b>96</b><span>sample spends that add up</span></div><div class="glass"><b>0</b><span>libraries, just HTML, CSS and JS</span></div></div>
+    <div class="facts in-4"><div class="glass"><b>15</b><span>screens, each in dark and light</span></div><div class="glass"><b>96</b><span>sample spends that add up</span></div><div class="glass"><b>0</b><span>libraries, just HTML, CSS and JS</span></div></div>
     <div class="mobile-try"><a class="glass" href="app/"><img src="screens/pulse-dashboard-dark.png" alt="The Pulse dashboard: $1,284.60 spent in November, a category ring and today's spends" width="780" height="1688"><span class="btn primary">Tap through the app</span></a></div>
   </div>
 
@@ -263,7 +263,7 @@ footer nav { display: flex; gap: 18px; } footer nav a { font-size: 14px; font-we
 </div></section>
 
 <section class="block" id="screens"><div class="wrap">
-  <div class="shead reveal"><div><h2>Fourteen screens,<br>two themes</h2><p>From the first launch to the settings page, every screen a real budgeting app needs. Tap one to open it in the live prototype.</p></div>
+  <div class="shead reveal"><div><h2>Fifteen screens,<br>two themes</h2><p>From the first launch to the settings page, every screen a real budgeting app needs. Tap one to open it in the live prototype.</p></div>
     <div class="gtoggle glass" id="gtoggle" role="group" aria-label="Gallery theme"><i class="thumb"></i><button class="on" data-t="dark">Dark</button><button data-t="light">Light</button></div></div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -370,6 +370,7 @@ const SCREENS = [
   ['cards', 'cards', 'Cards', 'Linked cards in a deck you swipe through.', '#e9e5ff'],
   ['profile', 'profile', 'Profile', 'Theme, alerts, Face ID, a CSV export and a demo reset.', '#e9e5ff'],
   ['notifications', 'notifs', 'Notifications', 'An inbox of alerts worked out from your spending, with live banners.', '#ff6a4d'],
+  ['ask', 'ask', 'Ask Pulse', 'Plain questions about the month, answered from the spends on the device.', '#7c6cff'],
   ['recap', 'recap', 'Month recap', 'Six cards on where the month went, ending in a receipt you can share.', '#b9adff'],
 ];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
