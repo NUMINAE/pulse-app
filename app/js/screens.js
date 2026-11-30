@@ -120,6 +120,7 @@ SCREENS.home = {
       <div class="sec rise" style="--d:4"><h2>Today</h2><button class="link" data-go="transactions">See all</button></div>
       ${today.slice(0, 5).map((t, i) => txRow(t, 5 + i, 'cat')).join('')}
       <div class="sec rise" style="--d:9"><h2>Worth a look</h2></div>
+      <button class="wide glass tap rise recapcard" style="--d:10" data-go="recap"><span class="tile">${icon('pulse')}</span><span class="rt"><b>Your ${D.today.month} so far</b><small class="soft">Six cards on where the month went</small></span>${icon('play', 'soft')}</button>
       <button class="wide glass tap rise" style="--d:10" data-go="goals"><div class="gring">${ring(g.saved / g.target, { size: 64, width: 9 })}<b class="num">${Math.round(g.saved / g.target * 100)}%</b></div><span class="rt"><b>${g.name}</b><small class="soft">${money(g.saved, 0)} of ${money(g.target, 0)}, on track for ${g.by}</small></span>${icon('chev', 'soft')}</button>
       <button class="wide glass tap rise" style="--d:11" data-go="insights"><span class="tile" style="--c:var(--c-home)">${icon('spark')}</span><span class="rt"><b>${insightDay().title}</b><small class="soft">${insightDay().short}</small></span>${icon('chev', 'soft')}</button>
     </div>`;
