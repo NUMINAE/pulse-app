@@ -108,7 +108,7 @@ SCREENS.home = {
     const today = S.tx.filter(t => t.d === TODAY).sort((a, b) => (b.id[0] === 'n') - (a.id[0] === 'n') || parseInt(a.t) * 60 + +a.t.split(':')[1] - parseInt(b.t) * 60 - +b.t.split(':')[1]);
     const perDay = Math.max(0, left) / (DIM - TODAY), nextBill = S.subs[0];
     return `<div class="scroll">
-      <div class="top rise"><button class="ava" data-go="profile" aria-label="Profile">M</button><div class="who"><small class="soft">Good evening</small><b>${D.user.name}</b></div><button class="round glass" data-sheet="notif" aria-label="Notifications">${icon('bell')}<i class="dot"></i></button></div>
+      <div class="top rise"><button class="ava" data-go="profile" aria-label="Profile">M</button><div class="who"><small class="soft">Good evening</small><b>${D.user.name}</b></div><button class="round glass" data-go="notifs" aria-label="Notifications${unread() ? ', ' + unread() + ' new' : ''}">${icon('bell')}${unread() ? `<i class="badge num">${unread()}</i>` : ''}</button></div>
       <div class="hero rise" style="--d:1"><div class="lbl soft">Spent in November</div><div class="amt num" data-count="${total}" data-pre="$" data-split>${moneyParts(total)}</div>
         <span class="chip ${less >= 0 ? 'good' : 'bad'}">${icon(less >= 0 ? 'down' : 'up')}${Math.abs(Math.round(less * 100))}% ${less >= 0 ? 'less' : 'more'} than October</span></div>
       <button class="ringcard glass tap rise" style="--d:2" data-go="categories" aria-label="Categories"><div class="ring">${donut(cats)}<div class="mid"><b class="num" data-count="${Math.round(top.value / total * 100)}" data-dec="0" data-suf="%" data-delay="450">${Math.round(top.value / total * 100)}%</b><span class="soft">on ${top.short.toLowerCase()}</span></div></div>
@@ -391,6 +391,7 @@ SCREENS.profile = {
       <div class="glass setcard rise" style="--d:4"><h2>Security and data</h2>${sw('face', 'Unlock with Face ID', 'Ask every time Pulse opens', 'face')}
         <button class="setrow tap" data-export><span class="tile sm" style="--c:var(--c-transport)">${icon('download')}</span><span class="rt"><b>Export November</b><small class="soft">${S.tx.length} spends as a CSV file</small></span>${icon('chev', 'soft')}</button>
         <div class="setrow"><span class="tile sm" style="--c:var(--c-out)">${icon('globe')}</span><span class="rt"><b>Currency</b><small class="soft">US dollar</small></span><b class="soft">USD</b></div></div>
+      <button class="wide glass tap rise" style="--d:5" data-reset><span class="tile" style="--c:var(--c-food)">${icon('repeat')}</span><span class="rt"><b>Reset the demo</b><small class="soft">${hasChanges() ? 'Your changes are saved on this device' : 'Nothing changed yet'}</small></span>${icon('chev', 'soft')}</button>
       <button class="wide glass tap rise" style="--d:5" data-go="onboard"><span class="tile" style="--c:var(--c-out)">${icon('play')}</span><span class="rt"><b>Replay the intro</b><small class="soft">See how Pulse reads a card</small></span>${icon('chev', 'soft')}</button>
       <p class="fine soft center rise" style="--d:6">Pulse 1.0, a concept app designed and built by Numinae Studio.</p>
     </div>`;
@@ -399,6 +400,7 @@ SCREENS.profile = {
     seg($('[data-seg="theme"]', el), (v, btn) => setTheme(v, btn));
     el.addEventListener('click', e => {
       const b = e.target.closest('[data-set]'); if (b) { const k = b.dataset.set; S.set[k] = !S.set[k]; b.classList.toggle('on', S.set[k]); b.setAttribute('aria-checked', S.set[k]); return; }
+      if (e.target.closest('[data-reset]')) { toast('Back to the start'); setTimeout(resetState, 700); return; }
       if (e.target.closest('[data-export]')) {
         const csv = 'Date,Time,Name,Place,Category,Amount\n' + S.tx.map(t => `2026-11-${String(t.d).padStart(2, '0')},${t.t},"${t.name}","${t.at}",${cat(t.cat).name},-${t.amt.toFixed(2)}`).join('\n');
         try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'pulse-november-2026.csv'; a.click(); toast('Saved pulse-november-2026.csv'); } catch (_) { toast('Export is not available here'); }
@@ -449,7 +451,7 @@ const SHEETS = {
         if (key === 'del') s = s.slice(0, -1); else if (key === '.') { if (!s.includes('.')) s = (s || '0') + '.'; } else if (!(s.includes('.') && s.split('.')[1].length >= 2) && s.replace('.', '').length < 6) s = s === '0' ? key : s + key;
         draw(); });
       $('.addcats', el).addEventListener('click', e => { const b = e.target.closest('.fchip'); if (!b) return; k = b.dataset.k; $$('.fchip', el).forEach(x => x.classList.toggle('on', x === b)); });
-      ok.addEventListener('click', () => { const amt = Math.round(parseFloat(s) * 100) / 100, c = cat(k);
+      ok.addEventListener('click', () => { const amt = Math.round(parseFloat(s) * 100) / 100, c = cat(k), before = catTotals().find(x => x.key === k).value;
         S.tx.unshift({ id: 'n' + Date.now(), d: TODAY, t: '21:04', name: { food: 'Snack', home: 'Household', transport: 'Ride', out: 'Night out', other: 'Purchase' }[k], at: 'Added by hand', cat: k, amt, card: 'debit', moved: true });
-        close(); toast(`${money(amt)} added to ${c.name}`); const top = topScreen(); if (top.name === 'home') refresh(top.el); else go('home'); }); } },
+        saveState(); close(); if (!checkSpend(k, before, amt)) toast(`${money(amt)} added to ${c.name}`); const top = topScreen(); if (top.name === 'home') refresh(top.el); else go('home'); }); } },
 };
