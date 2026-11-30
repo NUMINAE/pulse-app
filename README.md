@@ -1,6 +1,6 @@
 # Pulse · a budgeting app, designed and built
 
-Pulse reads your card and sorts every spend for you. It started as a 10-second ad, and this is the app behind it: twelve screens in dark and light, built as a prototype you can tap through on a phone.
+Pulse reads your card and sorts every spend for you. It started as a 10-second ad, and this is the app behind it: fourteen screens in dark and light, built as a prototype you can tap through on a phone.
 
 **[Case study](https://numinae.github.io/pulse-app/)** · **[Open the app](https://numinae.github.io/pulse-app/app/)**
 
@@ -8,7 +8,10 @@ Pulse reads your card and sorts every spend for you. It started as a 10-second a
 
 ## What's inside
 
-- **The app** (`app/`): intro, link a card, dashboard, categories, transactions, spend detail, budgets, insights, subscriptions and bills, savings goals, cards and accounts, profile. Every screen works in dark and light.
+- **The app** (`app/`): intro, link a card, dashboard, categories, transactions, spend detail, budgets, insights, subscriptions and bills, savings goals, cards and accounts, profile, notifications and a month recap. Every screen works in dark and light.
+- **Month recap**: six cards on where the month went, each with its own visual, ending in a paper receipt you can share.
+- **Notifications**: an inbox of alerts worked out from the data, and a banner that drops in when a spend you add crosses a budget.
+- **It remembers you**: spends you add, budgets, goals and switches are saved on your device, with a reset in the profile.
 - **Real gestures**: swipe from the left edge to go back, drag panels down to close them, turn the category ring, swipe through cards, add a spend with the keypad.
 - **Sample data that adds up**: 96 spends in November, $1,284.60 in total, split across five categories with exact totals.
 - **Add to Home Screen**: on a phone, Pulse opens full screen like an installed app.

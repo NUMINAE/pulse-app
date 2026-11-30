@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pulse: a budgeting app, designed and built by Numinae Studio</title>
-<meta name="description" content="Pulse reads your card and sorts every spend. A working prototype with 12 screens in dark and light, designed and built by Numinae Studio.">
+<meta name="description" content="Pulse reads your card and sorts every spend. A working prototype with 14 screens in dark and light, designed and built by Numinae Studio.">
 <meta name="theme-color" content="#0d0824">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pulse: know where it goes">
-<meta property="og:description" content="A budgeting app designed and built by Numinae Studio. 12 screens, dark and light, a prototype you can tap through.">
+<meta property="og:description" content="A budgeting app designed and built by Numinae Studio. 14 screens, dark and light, a prototype you can tap through.">
 <meta property="og:image" content="https://numinae.github.io/pulse-app/media/pulse-share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -78,8 +78,10 @@ header .btn { height: 44px; padding: 0 20px; font-size: 14.5px; }
 .facts b { display: block; font: 700 26px Sora; letter-spacing: -0.04em; } .facts span { font-size: 14px; color: var(--soft); }
 
 .stage { position: relative; display: grid; grid-template-columns: auto 190px; gap: 26px; align-items: center; }
-.phone { position: relative; padding: 11px; border-radius: 64px; background: linear-gradient(160deg, #3a3162, #17122e 40%, #0e0a20); box-shadow: 0 60px 120px -30px rgba(0,0,0,.85), 0 0 0 1.5px rgba(255,255,255,.14) inset, 0 0 120px -20px rgba(124,108,255,.45); }
-.phone::after { content: ''; position: absolute; right: -3px; top: 190px; width: 4px; height: 90px; border-radius: 2px; background: #2a2350; }
+.phone { position: relative; z-index: 0; padding: 11px; border-radius: 64px; background: linear-gradient(150deg, rgba(255,255,255,.17), rgba(255,255,255,.03) 50%, rgba(255,255,255,.09)); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 60px 120px -30px rgba(0,0,0,.85); }
+.phone::before { content: ''; position: absolute; inset: -70px; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(124,108,255,.55), rgba(255,106,77,.3) 60%, transparent); filter: blur(60px); pointer-events: none; }
+.phone::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; background: linear-gradient(150deg, #b9adff, rgba(255,255,255,.5) 30%, rgba(255,255,255,.08) 55%, #ff6a4d); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.phone.scaled::before { inset: -30px; filter: blur(34px); opacity: .7; }
 .phone .scr { width: 390px; height: 844px; border-radius: 53px; overflow: hidden; background: #120c2b; transform-origin: top left; }
 .phone iframe { width: 390px; height: 844px; border: 0; }
 .phone.scaled { padding: calc(11px * var(--k)); border-radius: calc(64px * var(--k)); }
@@ -113,7 +115,7 @@ section.block { padding: 110px 0 0; scroll-margin-top: 60px; }
 .gtoggle.light .thumb { transform: translateX(100%); }
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 28px; }
 .shot { text-align: left; display: block; width: 100%; }
-.shot .img { position: relative; aspect-ratio: 390 / 844; border-radius: 34px; overflow: hidden; background: #1c1446; box-shadow: 0 40px 60px -34px rgba(0,0,0,.9), 0 0 0 1.5px rgba(255,255,255,.1); transition: transform .5s var(--spring), box-shadow .4s; }
+.shot .img { position: relative; aspect-ratio: 390 / 844; border-radius: 34px; overflow: hidden; background: #1c1446; box-shadow: 0 40px 60px -34px rgba(0,0,0,.9), 0 0 0 1.5px rgba(185,173,255,.35), 0 0 0 5px rgba(255,255,255,.05); transition: transform .5s var(--spring), box-shadow .4s; }
 .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; }
 .shot img.l { opacity: 0; } .grid.light .shot img.l { opacity: 1; } .grid.light .shot img.d { opacity: 0; }
 .shot:hover .img { transform: translateY(-8px); box-shadow: 0 50px 70px -34px rgba(0,0,0,.9), 0 0 0 2px var(--lav); }
@@ -245,7 +247,7 @@ footer nav { display: flex; gap: 18px; } footer nav a { font-size: 14px; font-we
     <h1 class="in-2"><span>Know where</span><span>it goes.</span></h1>
     <p class="lead in-3">Pulse reads your card and sorts every spend for you. I started from the 10-second ad I made for the brand and designed the whole app around it, then built it as a prototype that works like the real thing. Tap through it right here.</p>
     <div class="ctas in-4"><a class="btn primary" href="app/" target="_blank" rel="noopener">Open full screen<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a><a class="btn ghost glass" href="#ad">Watch the ad<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></a></div>
-    <div class="facts in-4"><div class="glass"><b>12</b><span>screens, each in dark and light</span></div><div class="glass"><b>96</b><span>sample spends that add up</span></div><div class="glass"><b>0</b><span>libraries, just HTML, CSS and JS</span></div></div>
+    <div class="facts in-4"><div class="glass"><b>14</b><span>screens, each in dark and light</span></div><div class="glass"><b>96</b><span>sample spends that add up</span></div><div class="glass"><b>0</b><span>libraries, just HTML, CSS and JS</span></div></div>
     <div class="mobile-try"><a class="glass" href="app/"><img src="screens/pulse-dashboard-dark.png" alt="The Pulse dashboard: $1,284.60 spent in November, a category ring and today's spends" width="780" height="1688"><span class="btn primary">Tap through the app</span></a></div>
   </div>
 
@@ -261,7 +263,7 @@ footer nav { display: flex; gap: 18px; } footer nav a { font-size: 14px; font-we
 </div></section>
 
 <section class="block" id="screens"><div class="wrap">
-  <div class="shead reveal"><div><h2>Twelve screens,<br>two themes</h2><p>From the first launch to the settings page, every screen a real budgeting app needs. Tap one to open it in the live prototype.</p></div>
+  <div class="shead reveal"><div><h2>Fourteen screens,<br>two themes</h2><p>From the first launch to the settings page, every screen a real budgeting app needs. Tap one to open it in the live prototype.</p></div>
     <div class="gtoggle glass" id="gtoggle" role="group" aria-label="Gallery theme"><i class="thumb"></i><button class="on" data-t="dark">Dark</button><button data-t="light">Light</button></div></div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -314,7 +316,7 @@ footer nav { display: flex; gap: 18px; } footer nav a { font-size: 14px; font-we
 </div></section>
 
 <section class="block" id="process"><div class="wrap">
-  <div class="shead reveal"><div><h2>Four directions, one winner</h2><p>Before building twelve screens I drew the same two screens in four styles, with the same data. Open any of them to see it move.</p></div></div>
+  <div class="shead reveal"><div><h2>Four directions, one winner</h2><p>Before building the app I drew the same two screens in four styles, with the same data. Open any of them to see it move.</p></div></div>
   <div class="proc">
     <a class="pcard glass won reveal" href="style-samples/style-1-aurora-glass.html"><img src="process/style-1-aurora-glass.png" alt="Aurora glass: frosted panels over a violet and coral glow" width="1600" height="1688" loading="lazy"><h3>Aurora glass<em>Chosen</em></h3><p>Frosted panels floating over a slow violet and coral aurora.</p></a>
     <a class="pcard glass reveal" href="style-samples/style-2-colour-blocks.html"><img src="process/style-2-colour-blocks.png" alt="Colour blocks: solid saturated tiles like a bento box" width="1600" height="1688" loading="lazy"><h3>Colour blocks</h3><p>Solid, saturated tiles packed tight, with no glass or shadows.</p></a>
@@ -366,7 +368,9 @@ const SCREENS = [
   ['subscriptions', 'subs', 'Subscriptions', 'Five regular payments Pulse found, with the next two weeks.', '#ffb020'],
   ['goals', 'goals', 'Savings goals', 'Three goals with rings that fill when you add money.', '#ffb020'],
   ['cards', 'cards', 'Cards', 'Linked cards in a deck you swipe through.', '#e9e5ff'],
-  ['profile', 'profile', 'Profile', 'Theme, notifications, Face ID and a CSV export.', '#e9e5ff'],
+  ['profile', 'profile', 'Profile', 'Theme, alerts, Face ID, a CSV export and a demo reset.', '#e9e5ff'],
+  ['notifications', 'notifs', 'Notifications', 'An inbox of alerts worked out from your spending, with live banners.', '#ff6a4d'],
+  ['recap', 'recap', 'Month recap', 'Six cards on where the month went, ending in a receipt you can share.', '#b9adff'],
 ];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const proto = $('#proto'), send = m => { try { proto.contentWindow.postMessage({ pulse: m.pulse, ...m }, '*'); } catch (_) {} };

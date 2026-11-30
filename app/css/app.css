@@ -51,7 +51,7 @@ h1, h2, .num { font-family: Sora, sans-serif; }
 #device { position: relative; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: var(--bg); isolation: isolate; user-select: none; -webkit-user-select: none; }
 html.framed { --sat: 54px; --sab: 14px; }
 html.framed:not(.embed) body { display: grid; place-items: center; background: radial-gradient(80% 80% at 50% 30%, #2c1670, #07051a 70%); }
-html.framed:not(.embed) #device { width: 390px; height: min(844px, calc(100dvh - 40px)); border-radius: 52px; box-shadow: 0 0 0 10px #17122e, 0 0 0 11.5px rgba(255,255,255,.14), 0 50px 90px -20px rgba(0,0,0,.8); }
+html.framed:not(.embed) #device { width: 390px; height: min(844px, calc(100dvh - 40px)); border-radius: 52px; box-shadow: 0 0 0 10px rgba(255,255,255,.07), 0 0 0 11.5px rgba(185,173,255,.45), 0 0 140px 20px rgba(124,108,255,.3), 60px 80px 160px -40px rgba(255,106,77,.25), 0 50px 90px -20px rgba(0,0,0,.8); }
 .status { display: none; position: absolute; inset: 0 0 auto 0; height: 54px; z-index: 90; align-items: center; justify-content: space-between; padding: 6px 30px 0 38px; font: 600 16px/1 Manrope; pointer-events: none; }
 html.framed .status { display: flex; }
 .status .island { position: absolute; left: 50%; top: 11px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; }
