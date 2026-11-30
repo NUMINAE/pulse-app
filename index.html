@@ -248,7 +248,7 @@ footer nav { display: flex; gap: 18px; } footer nav a { font-size: 14px; font-we
     <p class="lead in-3">Pulse reads your card and sorts every spend for you. I started from the 10-second ad I made for the brand and designed the whole app around it, then built it as a prototype that works like the real thing. Tap through it right here.</p>
     <div class="ctas in-4"><a class="btn primary" href="app/" target="_blank" rel="noopener">Open full screen<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></a><a class="btn ghost glass" href="#ad">Watch the ad<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></a></div>
     <div class="facts in-4"><div class="glass"><b>15</b><span>screens, each in dark and light</span></div><div class="glass"><b>96</b><span>sample spends that add up</span></div><div class="glass"><b>0</b><span>libraries, just HTML, CSS and JS</span></div></div>
-    <div class="mobile-try"><a class="glass" href="app/"><img src="screens/pulse-dashboard-dark.png" alt="The Pulse dashboard: $1,284.60 spent in November, a category ring and today's spends" width="780" height="1688"><span class="btn primary">Tap through the app</span></a></div>
+    <div class="mobile-try"><a class="glass" href="app/"><img src="screens/web/pulse-dashboard-dark.webp" alt="The Pulse dashboard: $1,284.60 spent in November, a category ring and today's spends" width="780" height="1688"><span class="btn primary">Tap through the app</span></a></div>
   </div>
 
   <div class="stage">
@@ -352,7 +352,7 @@ footer nav { display: flex; gap: 18px; } footer nav a { font-size: 14px; font-we
 <footer><div class="wrap">
   <img src="brand/numinae-lockup-horizontal-white.svg" alt="Numinae">
   <p>Pulse is a concept app designed and built by Numinae Studio. Every name, bank, card and number in it is made up.</p>
-  <nav><a href="https://github.com/NUMINAE/pulse-app">Source on GitHub</a><a href="https://t.me/numinaestudio">Telegram</a></nav>
+  <nav><a href="https://numinae.github.io/">All Numinae work</a><a href="https://github.com/NUMINAE/pulse-app">Source on GitHub</a><a href="https://t.me/numinaestudio">Telegram</a></nav>
 </div></footer>
 
 <script>
@@ -378,7 +378,7 @@ const proto = $('#proto'), send = m => { try { proto.contentWindow.postMessage({
 
 // gallery
 $('#grid').innerHTML = SCREENS.map(([f, s, name, note]) => `<button class="shot reveal" data-s="${s}" aria-label="Open ${name} in the prototype">
-  <div class="img"><img class="d" src="screens/pulse-${f}-dark.png" alt="${name}, dark" loading="lazy" width="780" height="1688"><img class="l" src="screens/pulse-${f}-light.png" alt="${name}, light" loading="lazy" width="780" height="1688"></div>
+  <div class="img"><img class="d" src="screens/web/pulse-${f}-dark.webp" alt="${name}, dark" loading="lazy" width="780" height="1688"><img class="l" src="screens/web/pulse-${f}-light.webp" alt="${name}, light" loading="lazy" width="780" height="1688"></div>
   <div class="cap"><h3>${name}</h3><span class="try">Try it</span></div><p>${note}</p></button>`).join('');
 const wide = () => matchMedia('(min-width: 861px)').matches;
 $('#grid').addEventListener('click', e => { const b = e.target.closest('.shot'); if (!b) return;
