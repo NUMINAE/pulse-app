@@ -36,3 +36,7 @@ Then visit `http://localhost:8000/` for the case study or `http://localhost:8000
 
 Pulse is a concept app. Every name, bank, card and number in it is made up.
 Designed and built by [Numinae Studio](https://github.com/NUMINAE) · [@numinaestudio](https://t.me/numinaestudio) on Telegram.
+
+## Licence
+
+Code is MIT. Names, images, films and sound are all rights reserved. See [LICENSE.md](LICENSE.md).
