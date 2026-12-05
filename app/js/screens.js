@@ -13,7 +13,7 @@ const S = {
 
 const sum = a => Math.round(a.reduce((s, v) => s + v, 0) * 100) / 100;
 const cat = k => S.cats.find(c => c.key === k);
-const wd = d => (d - 1) % 7;                                   // 1 November 2026 is a Sunday
+const wd = d => ((D.today.firstWeekday || 0) + d - 1) % 7;                                   // 1 November 2026 is a Sunday
 const dayLabel = d => d === TODAY ? 'Today' : d === TODAY - 1 ? 'Yesterday' : `${WD[wd(d)]} ${d} Nov`;
 const spent = () => sum(S.tx.map(t => t.amt));
 const catTotals = (month = 'nov') => S.cats.map(c => { const rows = S.tx.filter(t => t.cat === c.key); return { ...c, value: month === 'oct' ? c.oct : sum(rows.map(t => t.amt)), count: rows.length, budget: S.budgets[c.key] }; });

@@ -18,7 +18,7 @@ function askPulse(q) {
       : { big: 'None', title: 'of your budgets are over', text: `The closest is ${cats.slice().sort((a, b) => b.value / b.budget - a.value / a.budget)[0].name}.`, to: ['budgets', 'Open budgets'] }; }
   if (has('biggest', 'largest', 'most expensive', 'highest')) { const rows = S.tx.filter(inRange), t = list(rows)[0];
     return t ? { big: money(t.amt), title: `your biggest spend ${when}`, text: `${t.name} at ${t.at}, ${dayLabel(t.d).toLowerCase()} at ${t.t}.`, rows: list(rows), to: ['transactions', 'See all spends'] } : null; }
-  if (has('october', 'last month', 'compare', 'compared')) { const d = OCT_TOTAL - total;
+  if (has('october', PULSE_PREV.toLowerCase(), 'last month', 'compare', 'compared')) { const d = OCT_TOTAL - total;
     return { big: Math.abs(Math.round(d / OCT_TOTAL * 100)) + '%', title: d >= 0 ? 'less than October so far' : 'more than October so far', text: `${money(total)} this month against ${money(OCT_TOTAL)} in October. ${cats.slice().sort((a, b) => (b.value - b.oct) - (a.value - a.oct))[0].name} grew the most.`, to: ['insights', 'Open insights'] }; }
   if (has('subscription', 'subscriptions', 'every month', 'monthly', 'regular', 'bills', 'repeat')) { const t = sum(S.subs.map(x => x.amt));
     return { big: money(t), title: `a month for ${S.subs.length} regular payments`, text: `${S.subs.map(x => x.name).join(', ')}. That is ${money(t * 12, 0)} a year.`, to: ['subs', 'Open subscriptions'] }; }

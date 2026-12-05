@@ -32,6 +32,8 @@ python -m http.server
 
 Then visit `http://localhost:8000/` for the case study or `http://localhost:8000/app/` for the app.
 
+**The sample month never goes stale.** The data was written for November, with today on the 23rd. The app shows the current month once its 23rd has arrived and the month before until then, so month names and weekdays always match a real calendar. The rule is in `app/js/month.js`.
+
 ---
 
 Pulse is a concept app. Every name, bank, card and number in it is made up.

@@ -48,7 +48,7 @@ SCREENS.recap = {
     const rel = () => { held = 0; root.classList.remove('hold'); }; root.addEventListener('pointerup', rel); root.addEventListener('pointercancel', rel); root.addEventListener('pointerleave', rel);
     root.addEventListener('click', e => { const b = e.target.closest('[data-rc]'); if (!b) return; const a = b.dataset.rc;
       if (a === 'next') n < N - 1 ? show(n + 1) : 0; else if (a === 'prev') show(n - 1); else if (a === 'again') show(0);
-      else if (a === 'share') { const text = `My ${D.today.month} with Pulse: ${money(spent())} across ${S.tx.length} spends.`;
+      else if (a === 'share') { const text = msh(`My ${D.today.month} with Pulse: ${money(spent())} across ${S.tx.length} spends.`);
         if (navigator.share) navigator.share({ title: 'Pulse', text }).catch(() => {}); else { navigator.clipboard?.writeText(text).catch(() => {}); toast('Recap copied'); } } });
     this._key = e => { if (e.key === 'ArrowRight') show(n + 1); if (e.key === 'ArrowLeft') show(n - 1); }; addEventListener('keydown', this._key);
     this._stop = () => { alive = false; cancelAnimationFrame(raf); };
